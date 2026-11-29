@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from errores import ErrorNegocio, ErrorPermiso, ErrorValidacion
+from errores import ErrorNegocio, ErrorNoEncontrado, ErrorPermiso, ErrorValidacion
 from modelos import Destino, PaqueteTuristico, Reserva
 from seguridad import requerir_administrador, requerir_sesion
 from validaciones import Validador
@@ -18,7 +18,7 @@ class GestionDestinos:
     def obtener(self, id_destino):
         destino = self._repo.buscar_por_id(Validador.entero(id_destino, "ID de destino", 1, 10_000_000))
         if destino is None:
-            raise ErrorNegocio("El destino indicado no existe.")
+            raise ErrorNoEncontrado("El destino indicado no existe.")
         return destino
 
     def registrar(self, usuario, nombre, pais, descripcion, costo_base):
@@ -64,7 +64,7 @@ class GestionPaquetes:
     def obtener(self, id_paquete):
         paquete = self._repo.buscar_por_id(Validador.entero(id_paquete, "ID de paquete", 1, 10_000_000))
         if paquete is None:
-            raise ErrorNegocio("El paquete indicado no existe.")
+            raise ErrorNoEncontrado("El paquete indicado no existe.")
         return paquete
 
     def cupos_disponibles(self, paquete):
@@ -170,7 +170,7 @@ class GestionReservas:
         # Un cliente no puede ver ni cancelar reservas ajenas; se responde igual
         # que si no existiera para no revelar información.
         if reserva is None or (not usuario.es_administrador() and reserva.id_usuario != usuario.id):
-            raise ErrorNegocio("La reserva indicada no existe.")
+            raise ErrorNoEncontrado("La reserva indicada no existe.")
         if reserva.fecha_viaje <= date.today():
             raise ErrorNegocio("No se puede cancelar una reserva de un viaje que ya inició.")
         reserva.cancelar()

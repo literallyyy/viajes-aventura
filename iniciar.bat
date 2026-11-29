@@ -1,5 +1,5 @@
 @echo off
-rem Viajes Aventura: instala bcrypt si falta y abre la aplicacion.
+rem Viajes Aventura: instala las dependencias si faltan y abre la aplicacion.
 chcp 65001 >nul
 cd /d "%~dp0"
 
@@ -13,12 +13,12 @@ if errorlevel 1 (
     exit /b 1
 )
 
-%PY% -c "import bcrypt" >nul 2>nul
+%PY% -c "import bcrypt, flask" >nul 2>nul
 if errorlevel 1 (
-    echo Instalando bcrypt, la unica dependencia...
-    %PY% -m pip install --user bcrypt
+    echo Instalando dependencias ^(bcrypt y flask^)...
+    %PY% -m pip install --user -r requirements.txt
     if errorlevel 1 (
-        echo No se pudo instalar bcrypt. Revise su conexion a internet.
+        echo No se pudieron instalar las dependencias. Revise su conexion a internet.
         pause
         exit /b 1
     )

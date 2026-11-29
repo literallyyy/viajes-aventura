@@ -19,3 +19,7 @@ class ErrorAutenticacion(Exception):
 
 class ErrorPermiso(Exception):
     """El usuario no tiene el rol necesario para la acción solicitada."""
+
+
+class ErrorNoEncontrado(ErrorNegocio):
+    """El recurso solicitado (destino, paquete o reserva) no existe."""

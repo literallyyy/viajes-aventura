@@ -1,7 +1,7 @@
 """Punto de entrada del sistema Viajes Aventura.
 
-Instalar la única dependencia:  pip install bcrypt
-Ejecutar con:                   python main.py
+Instalar dependencias:  pip install bcrypt flask
+Ejecutar con:           python main.py   (API REST: python api.py)
 (En Windows también se puede hacer doble clic en iniciar.bat)
 """
 

@@ -7,7 +7,7 @@ usuario, lo que previene la inyección SQL.
 import sqlite3
 from datetime import date, datetime
 
-from errores import ErrorNegocio, ErrorValidacion
+from errores import ErrorNegocio, ErrorNoEncontrado, ErrorValidacion
 from modelos import Destino, PaqueteTuristico, Reserva, Usuario
 
 
@@ -109,7 +109,7 @@ class DestinoRepositorio:
             with self._bd.transaccion() as con:
                 cursor = con.execute("DELETE FROM destinos WHERE id = ?", (id_destino,))
                 if cursor.rowcount == 0:
-                    raise ErrorNegocio("El destino indicado no existe.")
+                    raise ErrorNoEncontrado("El destino indicado no existe.")
         except sqlite3.IntegrityError:
             raise ErrorNegocio(
                 "No se puede eliminar: el destino forma parte de uno o más paquetes."
@@ -190,7 +190,7 @@ class PaqueteRepositorio:
             with self._bd.transaccion() as con:
                 cursor = con.execute("DELETE FROM paquetes WHERE id = ?", (id_paquete,))
                 if cursor.rowcount == 0:
-                    raise ErrorNegocio("El paquete indicado no existe.")
+                    raise ErrorNoEncontrado("El paquete indicado no existe.")
         except sqlite3.IntegrityError:
             raise ErrorNegocio(
                 "No se puede eliminar: el paquete tiene reservas asociadas."
@@ -238,7 +238,7 @@ class ReservaRepositorio:
                 "SELECT cupos_totales FROM paquetes WHERE id = ?", (reserva.id_paquete,)
             ).fetchone()
             if fila is None:
-                raise ErrorNegocio("El paquete indicado no existe.")
+                raise ErrorNoEncontrado("El paquete indicado no existe.")
             disponibles = fila["cupos_totales"] - _cupos_ocupados(con, reserva.id_paquete)
             if reserva.cantidad_personas > disponibles:
                 raise ErrorNegocio(f"Cupos insuficientes. Disponibles: {max(disponibles, 0)}.")
